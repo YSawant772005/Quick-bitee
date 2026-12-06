@@ -1,3 +1,23 @@
+﻿<h1 align="center">QuickBite — Multi-Actor Food Delivery &amp; Order Orchestration</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-Web_%26_Android-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/FastAPI-Python_3.11-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/RabbitMQ-Transactional_Outbox-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white" alt="RabbitMQ" />
+</p>
+
+## Product &amp; Engineering Overview (PM Lens)
+
+- **Problem Solved:** Flaky mobile networks create duplicate checkout orders, while naive CRUD delivery prototypes lose order state when downstream payment, restaurant, or driver steps fail mid-flight.
+- **Target Users:** Mobile/web food-ordering customers and operations administrators managing order fulfillment, menus, and retry recovery.
+- **Key Product Decisions:**
+  - **Spec-Driven Traceability:** Every requirement ID in [docs/traceability-matrix.md](docs/traceability-matrix.md) maps end-to-end across Flutter Screen -> FastAPI Endpoint -> DB Table -> RabbitMQ Queue -> Automated Test (no placeholder buttons).
+  - **Idempotent Checkout (Idempotency-Key):** Prevents duplicate orders on network retries (409 mismatch guard).
+  - **Transactional Outbox &amp; Failure Recovery:** Atomically persists order + outbox event in PostgreSQL before RabbitMQ worker dispatch, with version guards, durable retry backoff, quarantine, and failure injection.
+- **Known Limitations (Documented Honestly):** iOS build remains unverified until an iOS simulator/device test is run; payment/restaurant/delivery steps are simulated domain workers.
+
+---
 # QuickBite
 
 A full-stack food-delivery order-processing system built with Flutter, FastAPI, PostgreSQL, and RabbitMQ. It includes asynchronous order processing, a transactional outbox, idempotent checkout, durable retries, failure injection, customer order tracking, persistent notifications, and a responsive admin dashboard.
@@ -533,44 +553,44 @@ Start each worker in its own terminal using the actual module paths in the repos
 
 ```text
 QuickBitee/
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── db/
-│   │   ├── domain/
-│   │   ├── messaging/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   ├── seed/
-│   │   └── static/catalog/
-│   ├── workers/
-│   │   ├── payment_worker
-│   │   ├── restaurant_worker
-│   │   ├── delivery_worker
-│   │   ├── notification_worker
-│   │   ├── outbox dispatcher
-│   │   └── retry scheduler
-│   ├── alembic/
-│   ├── tests/
-│   └── scripts/
-│       ├── demo_order.py
-│       ├── load_test.py
-│       └── fetch_images.py
-├── frontend/
-│   ├── lib/
-│   │   ├── core/
-│   │   ├── features/
-│   │   └── state/
-│   ├── test/
-│   └── build/
-├── docs/
-│   ├── IMAGES.md
-│   └── screenshots/
-├── compose.yaml
-├── PROJECT_STATUS.md
-└── README.md
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â”œâ”€â”€ core/
+â”‚   â”‚   â”œâ”€â”€ db/
+â”‚   â”‚   â”œâ”€â”€ domain/
+â”‚   â”‚   â”œâ”€â”€ messaging/
+â”‚   â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â”œâ”€â”€ schemas/
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”œâ”€â”€ seed/
+â”‚   â”‚   â””â”€â”€ static/catalog/
+â”‚   â”œâ”€â”€ workers/
+â”‚   â”‚   â”œâ”€â”€ payment_worker
+â”‚   â”‚   â”œâ”€â”€ restaurant_worker
+â”‚   â”‚   â”œâ”€â”€ delivery_worker
+â”‚   â”‚   â”œâ”€â”€ notification_worker
+â”‚   â”‚   â”œâ”€â”€ outbox dispatcher
+â”‚   â”‚   â””â”€â”€ retry scheduler
+â”‚   â”œâ”€â”€ alembic/
+â”‚   â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ scripts/
+â”‚       â”œâ”€â”€ demo_order.py
+â”‚       â”œâ”€â”€ load_test.py
+â”‚       â””â”€â”€ fetch_images.py
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ lib/
+â”‚   â”‚   â”œâ”€â”€ core/
+â”‚   â”‚   â”œâ”€â”€ features/
+â”‚   â”‚   â””â”€â”€ state/
+â”‚   â”œâ”€â”€ test/
+â”‚   â””â”€â”€ build/
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ IMAGES.md
+â”‚   â””â”€â”€ screenshots/
+â”œâ”€â”€ compose.yaml
+â”œâ”€â”€ PROJECT_STATUS.md
+â””â”€â”€ README.md
 ```
 
 This is a logical overview. Check the current repository for exact filenames and folders if the implementation changes.
@@ -618,3 +638,4 @@ https://drive.google.com/drive/folders/1LDDqweZnOdmsTiLZMxx5uisErxPAPC5V
 QuickBite brings together a Flutter client, a FastAPI backend, PostgreSQL persistence, and RabbitMQ-driven asynchronous processing. It includes reliability mechanisms such as idempotent checkout, a transactional outbox, durable retries, and failure injection, alongside customer features and a responsive admin interface.
 
 For the latest verified implementation details, test results, screenshots, and known limitations, consult `PROJECT_STATUS.md` and the actual results of the current build and test commands.
+
