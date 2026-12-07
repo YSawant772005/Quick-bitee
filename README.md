@@ -18,11 +18,10 @@
 - **Known Limitations (Documented Honestly):** iOS build remains unverified until an iOS simulator/device test is run; payment/restaurant/delivery steps are simulated domain workers.
 
 
-### My Role & Product Management Contributions (@YSawant772005)
-- **Role:** Product Builder & End-to-End Owner (Blueprint -> Traceability Matrix -> Edge-Case Resilience -> Multi-Platform Delivery)
-- **Definition-of-Done Governance:** Authored [`Implementation blueprint.md`](Implementation%20blueprint.md) and [`docs/traceability-matrix.md`](docs/traceability-matrix.md) mapping every requirement ID (`AUTH-001`, `CHECKOUT-001`, `ORDER-001`) across Flutter UI -> API -> DB -> RabbitMQ -> Automated Test.
-- **Customer Trust & Failure UX:** Designed idempotent checkout (`Idempotency-Key` + `409` conflict checks) so flaky mobile networks never double-order, plus failure injection & quarantine for observable recovery.
-
+### My Role & Product Decisions (@YSawant772005)
+- **What I Owned:** Product blueprint, feature checklist, edge-case planning, and full-stack Flutter + FastAPI build.
+- **No Fake Demo Buttons:** Tracked every feature in [`docs/traceability-matrix.md`](docs/traceability-matrix.md) so every screen button connects cleanly to a real API, database update, background worker, and test.
+- **Preventing Bad User Experiences:** Added request keys on checkout so double-taps on slow mobile internet never place duplicate orders, plus retry queues and failure testing so failed steps recover cleanly.
 ---
 # QuickBite
 
