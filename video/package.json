@@ -1,0 +1,22 @@
+{
+  "name": "quickbite-video",
+  "version": "1.0.0",
+  "description": "Remotion explainer video for the QuickBite full-stack food delivery platform",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render src/index.ts QuickBiteExplainer out/quickbite-explainer.mp4",
+    "still": "remotion still src/index.ts QuickBiteExplainer out/thumbnail.png --frame=90"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.0.0"
+  }
+}

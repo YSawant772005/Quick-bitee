@@ -38,3 +38,8 @@ rabbitmq_data/
 test-results/
 load_results/
 *.log
+
+# Remotion video workspace
+video/node_modules/
+video/.remotion/
+node_modules/
