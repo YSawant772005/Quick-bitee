@@ -7,6 +7,12 @@
   <img src="https://img.shields.io/badge/RabbitMQ-Transactional_Outbox-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white" alt="RabbitMQ" />
 </p>
 
+## Project Explainer Video
+
+[![QuickBite Project Explainer Video](video/out/thumbnail.png)](https://github.com/YSawant772005/Quick-bitee/blob/main/video/out/quickbite-explainer.mp4)
+
+> **[Watch the 53-second QuickBite Explainer Video (MP4 with Voiceover & Architecture Walkthrough)](video/out/quickbite-explainer.mp4)** — built with [Remotion](video/src/QuickBiteExplainer.tsx) (`1920×1080`, 30 fps).
+
 ## Product &amp; Engineering Overview (PM Lens)
 
 - **Problem Solved:** Flaky mobile networks create duplicate checkout orders, while naive CRUD delivery prototypes lose order state when downstream payment, restaurant, or driver steps fail mid-flight.
