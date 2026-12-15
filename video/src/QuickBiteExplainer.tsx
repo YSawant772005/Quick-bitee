@@ -19,9 +19,9 @@ import { Scene5TrackingAdmin } from './scenes/Scene5TrackingAdmin';
 import { Scene6Outro } from './scenes/Scene6Outro';
 import { COLORS } from './theme';
 
-export const TOTAL_DURATION_FRAMES = 1365;
+export const TOTAL_DURATION_FRAMES = 1590;
 
-const CHIME_FRAMES = [225, 450, 705, 930, 1155];
+const CHIME_FRAMES = [285, 540, 825, 1080, 1335];
 
 export const QuickBiteExplainer: React.FC = () => {
   const frame = useCurrentFrame();
@@ -41,7 +41,7 @@ export const QuickBiteExplainer: React.FC = () => {
       ))}
 
       <TransitionSeries>
-        <TransitionSeries.Sequence durationInFrames={240}>
+        <TransitionSeries.Sequence durationInFrames={300}>
           <Scene1Intro />
           <Sequence from={12}>
             <Audio src={staticFile('audio/vo-scene1.wav')} volume={0.95} />
@@ -53,7 +53,7 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={240}>
+        <TransitionSeries.Sequence durationInFrames={270}>
           <Scene2CustomerFlow />
           <Sequence from={10}>
             <Audio src={staticFile('audio/vo-scene2.wav')} volume={0.95} />
@@ -65,7 +65,7 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={270}>
+        <TransitionSeries.Sequence durationInFrames={300}>
           <Scene3Architecture />
           <Sequence from={10}>
             <Audio src={staticFile('audio/vo-scene3.wav')} volume={0.95} />
@@ -77,7 +77,7 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={240}>
+        <TransitionSeries.Sequence durationInFrames={270}>
           <Scene4StateMachine />
           <Sequence from={10}>
             <Audio src={staticFile('audio/vo-scene4.wav')} volume={0.95} />
@@ -89,7 +89,7 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={240}>
+        <TransitionSeries.Sequence durationInFrames={270}>
           <Scene5TrackingAdmin />
           <Sequence from={10}>
             <Audio src={staticFile('audio/vo-scene5.wav')} volume={0.95} />
@@ -101,7 +101,7 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={210}>
+        <TransitionSeries.Sequence durationInFrames={255}>
           <Scene6Outro />
           <Sequence from={10}>
             <Audio src={staticFile('audio/vo-scene6.wav')} volume={0.95} />
