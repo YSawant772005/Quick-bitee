@@ -1,5 +1,12 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { fade } from '@remotion/transitions/fade';
 import { slide } from '@remotion/transitions/slide';
@@ -12,7 +19,9 @@ import { Scene5TrackingAdmin } from './scenes/Scene5TrackingAdmin';
 import { Scene6Outro } from './scenes/Scene6Outro';
 import { COLORS } from './theme';
 
-export const TOTAL_DURATION_FRAMES = 1125;
+export const TOTAL_DURATION_FRAMES = 1365;
+
+const CHIME_FRAMES = [225, 450, 705, 930, 1155];
 
 export const QuickBiteExplainer: React.FC = () => {
   const frame = useCurrentFrame();
@@ -21,9 +30,22 @@ export const QuickBiteExplainer: React.FC = () => {
 
   return (
     <AbsoluteFill>
+      {/* Ambient Background Music */}
+      <Audio src={staticFile('audio/bgm.wav')} volume={0.14} />
+
+      {/* Subtle Transition Chimes */}
+      {CHIME_FRAMES.map((chimeFrame) => (
+        <Sequence key={chimeFrame} from={chimeFrame} durationInFrames={20}>
+          <Audio src={staticFile('audio/chime.wav')} volume={0.22} />
+        </Sequence>
+      ))}
+
       <TransitionSeries>
-        <TransitionSeries.Sequence durationInFrames={150}>
+        <TransitionSeries.Sequence durationInFrames={240}>
           <Scene1Intro />
+          <Sequence from={12}>
+            <Audio src={staticFile('audio/vo-scene1.wav')} volume={0.95} />
+          </Sequence>
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
@@ -31,8 +53,11 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={210}>
+        <TransitionSeries.Sequence durationInFrames={240}>
           <Scene2CustomerFlow />
+          <Sequence from={10}>
+            <Audio src={staticFile('audio/vo-scene2.wav')} volume={0.95} />
+          </Sequence>
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
@@ -42,6 +67,9 @@ export const QuickBiteExplainer: React.FC = () => {
 
         <TransitionSeries.Sequence durationInFrames={270}>
           <Scene3Architecture />
+          <Sequence from={10}>
+            <Audio src={staticFile('audio/vo-scene3.wav')} volume={0.95} />
+          </Sequence>
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
@@ -49,8 +77,11 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={210}>
+        <TransitionSeries.Sequence durationInFrames={240}>
           <Scene4StateMachine />
+          <Sequence from={10}>
+            <Audio src={staticFile('audio/vo-scene4.wav')} volume={0.95} />
+          </Sequence>
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
@@ -58,8 +89,11 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={210}>
+        <TransitionSeries.Sequence durationInFrames={240}>
           <Scene5TrackingAdmin />
+          <Sequence from={10}>
+            <Audio src={staticFile('audio/vo-scene5.wav')} volume={0.95} />
+          </Sequence>
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
@@ -67,8 +101,11 @@ export const QuickBiteExplainer: React.FC = () => {
           timing={linearTiming({ durationInFrames: 15 })}
         />
 
-        <TransitionSeries.Sequence durationInFrames={150}>
+        <TransitionSeries.Sequence durationInFrames={210}>
           <Scene6Outro />
+          <Sequence from={10}>
+            <Audio src={staticFile('audio/vo-scene6.wav')} volume={0.95} />
+          </Sequence>
         </TransitionSeries.Sequence>
       </TransitionSeries>
 
